@@ -17,14 +17,10 @@ public class Flight {
     public String getDestination() { return destination; }
     public int getCapacity() { return capacity; }
 
-    // Сеттеры (нужны для обновления данных через API)
     public void setDestination(String destination) { this.destination = destination; }
     public void setCapacity(int capacity) { this.capacity = capacity; }
 
-    /**
-     * Уменьшает количество свободных мест при бронировании.
-     * @return true, если место успешно забронировано
-     */
+
     public boolean reserveSeat() {
         if (capacity > 0) {
             this.capacity--;

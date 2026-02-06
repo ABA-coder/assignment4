@@ -17,7 +17,6 @@ public class FlightRestServer {
         String url = "http://localhost:" + port + "/";
         HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
 
-        // API для работы с данными
         server.createContext("/api/flights", exchange -> {
             String method = exchange.getRequestMethod();
             try {
@@ -35,7 +34,6 @@ public class FlightRestServer {
             }
         });
 
-        // Главная страница
         server.createContext("/", exchange -> {
             if ("/".equals(exchange.getRequestURI().getPath())) {
                 String html = getHtmlPage();
@@ -46,7 +44,6 @@ public class FlightRestServer {
         System.out.println("Server started at " + url);
         server.start();
 
-        // АВТОМАТИЧЕСКИЙ ПЕРЕХОД В БРАУЗЕР
         openBrowser(url);
     }
 

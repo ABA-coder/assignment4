@@ -3,17 +3,16 @@ import java.util.Objects;
 import java.util.UUID;
 
 public class Booking {
-    private String bookingId; // Уникальный ID брони
+    private String bookingId;
     private org.example.Passenger passenger;
     private org.example.Flight flight;
-    private String status; // CONFIRMED, CANCELLED
+    private String status;
 
     public Booking(org.example.Passenger passenger, org.example.Flight flight) {
         this.bookingId = UUID.randomUUID().toString().substring(0, 8); // Генерируем короткий ID
         this.passenger = passenger;
         this.flight = flight;
 
-        // Логика: если на рейсе есть места, подтверждаем бронь
         if (flight.reserveSeat()) {
             this.status = "CONFIRMED";
         } else {
@@ -30,7 +29,6 @@ public class Booking {
         System.out.println("----------------------");
     }
 
-    // Геттеры для API
     public String getBookingId() { return bookingId; }
     public String getStatus() { return status; }
     public org.example.Passenger getPassenger() { return passenger; }

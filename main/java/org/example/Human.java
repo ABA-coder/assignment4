@@ -13,7 +13,6 @@ public abstract class Human {
     public String getName() { return name; }
     public String getSurname() { return surname; }
 
-    // Каждая роль будет иметь свое уникальное строковое представление
     public abstract String getRole();
 
     @Override
